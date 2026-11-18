@@ -12,35 +12,43 @@
           ]
         }
       },
-      "id": "c1b2c3d4-3001-4000-8000-000000000001",
+      "id": "aae6fba7-3b12-4b9f-a649-a6da00961c40",
       "name": "Weekly Monday 09:00 Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [180, 220]
+      "position": [
+        0,
+        16
+      ]
     },
     {
       "parameters": {
         "httpMethod": "POST",
         "path": "watchdog-run",
-        "responseMode": "onReceived",
         "options": {}
       },
-      "id": "c1b2c3d4-3001-4000-8000-000000000002",
+      "id": "71359172-ab96-431b-adca-a60ce4bb8638",
       "name": "Manual Watchdog Trigger",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [180, 400],
+      "position": [
+        0,
+        208
+      ],
       "webhookId": "watchdog-manual-run"
     },
     {
       "parameters": {
-        "jsCode": "const crypto = require('crypto');\nconst secret = ($env.AUTOMATION_WEBHOOK_SECRET || '').trim();\nif (!secret) {\n  throw new Error('AUTOMATION_WEBHOOK_SECRET environment variable is required.');\n}\n\nconst frontendUrl = ($env.FRONTEND_PUBLIC_URL || 'http://host.docker.internal:3000').replace(/\\/+$/, '');\nconst backendBase = ($env.BACKEND_API_BASE_URL || 'http://host.docker.internal:8000').replace(/\\/+$/, '');\n\nconst probeEndpoint = async (url, expectOkJson = false) => {\n  const started = Date.now();\n  const controller = new AbortController();\n  const timer = setTimeout(() => controller.abort(), 5000);\n  try {\n    const res = await fetch(url, { method: 'GET', signal: controller.signal });\n    const latencyMs = Date.now() - started;\n    if (!res.ok) {\n      return { healthy: false, latencyMs, detail: `HTTP ${res.status}` };\n    }\n    if (expectOkJson) {\n      const body = await res.json();\n      const ok = body && body.status === 'ok';\n      return { healthy: Boolean(ok), latencyMs, detail: ok ? 'status=ok' : 'status!=ok' };\n    }\n    return { healthy: true, latencyMs, detail: `HTTP ${res.status}` };\n  } catch (err) {\n    return { healthy: false, latencyMs: Date.now() - started, detail: String(err && err.message ? err.message : err) };\n  } finally {\n    clearTimeout(timer);\n  }\n};\n\nconst frontendProbe = await probeEndpoint(frontendUrl, false);\nconst backendProbe = await probeEndpoint(`${backendBase}/api/v1/health`, true);\n\nconst payload = {\n  frontend_healthy: frontendProbe.healthy,\n  backend_healthy: backendProbe.healthy,\n  frontend_latency_ms: frontendProbe.latencyMs,\n  backend_latency_ms: backendProbe.latencyMs,\n  auto_clean: true\n};\n\nconst rawBody = JSON.stringify(payload);\nconst timestamp = Math.floor(Date.now() / 1000).toString();\nconst signature = 'sha256=' + crypto.createHmac('sha256', secret).update(`${timestamp}.${rawBody}`).digest('hex');\n\nreturn [{\n  json: {\n    rawBody,\n    timestamp,\n    signature,\n    frontend_detail: frontendProbe.detail,\n    backend_detail: backendProbe.detail\n  }\n}];"
+        "jsCode": "const crypto = require('crypto');\nconst secret = ($env.AUTOMATION_WEBHOOK_SECRET || '').trim();\nif (!secret) {\n  throw new Error('AUTOMATION_WEBHOOK_SECRET environment variable is required.');\n}\n\nconst frontendUrl = ($env.FRONTEND_PUBLIC_URL || 'http://host.docker.internal:3000').replace(/\\/+$/, '');\nconst backendBase = ($env.BACKEND_API_BASE_URL || 'http://host.docker.internal:8000').replace(/\\/+$/, '');\n\nconst probeEndpoint = async (url, expectOkJson = false) => {\n  const started = Date.now();\n  try {\n    const res = await this.helpers.httpRequest({\n      method: 'GET',\n      url,\n      timeout: 5000,\n      returnFullResponse: true,\n      ignoreHttpStatusErrors: true,\n      json: expectOkJson,\n    });\n    const latencyMs = Date.now() - started;\n    if (res.statusCode < 200 || res.statusCode >= 300) {\n      return { healthy: false, latencyMs, detail: `HTTP ${res.statusCode}` };\n    }\n    if (expectOkJson) {\n      const body = typeof res.body === 'string' ? JSON.parse(res.body) : res.body;\n      const ok = body && body.status === 'ok';\n      return { healthy: Boolean(ok), latencyMs, detail: ok ? 'status=ok' : 'status!=ok' };\n    }\n    return { healthy: true, latencyMs, detail: `HTTP ${res.statusCode}` };\n  } catch (err) {\n    return {\n      healthy: false,\n      latencyMs: Date.now() - started,\n      detail: String(err && err.message ? err.message : err),\n    };\n  }\n};\n\nconst frontendProbe = await probeEndpoint(frontendUrl, false);\nconst backendProbe = await probeEndpoint(`${backendBase}/api/v1/health`, true);\n\nconst payload = {\n  frontend_healthy: frontendProbe.healthy,\n  backend_healthy: backendProbe.healthy,\n  frontend_latency_ms: frontendProbe.latencyMs,\n  backend_latency_ms: backendProbe.latencyMs,\n  auto_clean: true\n};\n\nconst rawBody = JSON.stringify(payload);\nconst timestamp = Math.floor(Date.now() / 1000).toString();\nconst signature = 'sha256=' + crypto.createHmac('sha256', secret).update(`${timestamp}.${rawBody}`).digest('hex');\n\nreturn [{\n  json: {\n    rawBody,\n    timestamp,\n    signature,\n    frontend_detail: frontendProbe.detail,\n    backend_detail: backendProbe.detail\n  }\n}];"
       },
-      "id": "c1b2c3d4-3001-4000-8000-000000000003",
+      "id": "bb3dc50e-8116-42a1-8a69-6f5ad2920757",
       "name": "Probe Health & Sign Watchdog Payload",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [440, 300]
+      "position": [
+        256,
+        96
+      ]
     },
     {
       "parameters": {
@@ -71,11 +79,14 @@
           "timeout": 15000
         }
       },
-      "id": "c1b2c3d4-3001-4000-8000-000000000004",
+      "id": "4db98f44-adfd-4c33-8e86-6cb11b332f76",
       "name": "POST Watchdog Cleanup",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [700, 300]
+      "position": [
+        528,
+        96
+      ]
     },
     {
       "parameters": {
@@ -83,7 +94,8 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "strict"
+            "typeValidation": "strict",
+            "version": 1
           },
           "conditions": [
             {
@@ -100,21 +112,27 @@
         },
         "options": {}
       },
-      "id": "c1b2c3d4-3001-4000-8000-000000000005",
+      "id": "4d6363df-1a61-43cb-801b-f729ae4b7c23",
       "name": "Alert Required?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [940, 300]
+      "position": [
+        768,
+        96
+      ]
     },
     {
       "parameters": {
         "jsCode": "const result = $input.first().json;\nconst probeMeta = $('Probe Health & Sign Watchdog Payload').first().json;\nconst probeBody = JSON.parse(probeMeta.rawBody || '{}');\n\nconst deletedKeys = Array.isArray(result.deleted_chunk_keys) ? result.deleted_chunk_keys : [];\nconst keysSummary = deletedKeys.length\n  ? deletedKeys.slice(0, 10).join(', ') + (deletedKeys.length > 10 ? ` (+${deletedKeys.length - 10} more)` : '')\n  : 'None';\n\nconst discordPayload = {\n  embeds: [\n    {\n      title: `[Portfolio Watchdog: ${String(result.status || 'degraded').toUpperCase()}]`,\n      color: result.status === 'degraded' ? 15158332 : 15105570,\n      fields: [\n        {\n          name: 'Frontend Health',\n          value: `${result.frontend_healthy ? 'Healthy' : 'UNHEALTHY'} (${probeBody.frontend_latency_ms ?? 'n/a'}ms, ${probeMeta.frontend_detail || ''})`,\n          inline: true\n        },\n        {\n          name: 'Backend Health',\n          value: `${result.backend_healthy ? 'Healthy' : 'UNHEALTHY'} (${probeBody.backend_latency_ms ?? 'n/a'}ms, ${probeMeta.backend_detail || ''})`,\n          inline: true\n        },\n        {\n          name: 'Stale Chunks Deleted',\n          value: `${result.stale_chunks_deleted ?? 0} / ${result.stale_chunks_found ?? 0} found`,\n          inline: true\n        },\n        {\n          name: 'Deleted Chunk Keys',\n          value: keysSummary.slice(0, 1000),\n          inline: false\n        },\n        {\n          name: 'Alert Reasons',\n          value: (Array.isArray(result.alert_reasons) && result.alert_reasons.length ? result.alert_reasons.join('\\n') : 'Watchdog alert triggered').slice(0, 1000),\n          inline: false\n        }\n      ],\n      timestamp: new Date().toISOString()\n    }\n  ]\n};\n\nreturn [{ json: { discordPayload } }];"
       },
-      "id": "c1b2c3d4-3001-4000-8000-000000000006",
+      "id": "0a7530b3-d30d-4811-8a17-1e4b968bc776",
       "name": "Format Discord Alert",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1180, 200]
+      "position": [
+        1008,
+        0
+      ]
     },
     {
       "parameters": {
@@ -136,22 +154,29 @@
           "timeout": 5000
         }
       },
-      "id": "c1b2c3d4-3001-4000-8000-000000000007",
+      "id": "b3b54a65-6c0b-4241-a7a8-f03ba285af82",
       "name": "POST Watchdog Discord Alert",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [1420, 200],
+      "position": [
+        1248,
+        0
+      ],
       "continueOnFail": true
     },
     {
       "parameters": {},
-      "id": "c1b2c3d4-3001-4000-8000-000000000008",
+      "id": "de2eefeb-0e80-4d18-8044-5f814a27b15c",
       "name": "Finish Quietly",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
-      "position": [1180, 420]
+      "position": [
+        1008,
+        224
+      ]
     }
   ],
+  "pinData": {},
   "connections": {
     "Weekly Monday 09:00 Schedule": {
       "main": [
@@ -227,14 +252,16 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
-    "timezone": "Asia/Manila"
+    "binaryMode": "separate"
   },
-  "versionId": "006-weekly-watchdog-v1",
-  "pinData": {},
+  "versionId": "22bf0ca5-fa72-4c3e-bf6f-533f7333e663",
   "meta": {
-    "templateCredsSetupCompleted": true
-  }
+    "instanceId": "2f7698a3566f3e435250a2010af4868830bed136d714a290857b87ed544a63fc"
+  },
+  "nodeGroups": [],
+  "id": "tfEvD07IokLD1WSN",
+  "tags": []
 }
