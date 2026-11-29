@@ -1,4 +1,4 @@
-export type ExperienceId = "suhaycore" | "dan" | "fitquest";
+export type ExperienceId = "sbl-news" | "suhaycore" | "dan" | "fitquest";
 
 export type SkillCategoryName =
   | "Languages & Core"
@@ -68,6 +68,8 @@ export interface ExperienceEntry {
   caseStudy: CaseStudyDetail;
   askAiPrompt: string;
   bento: ExperienceBentoLayout;
+  liveUrl?: string;
+  githubUrl?: string;
 }
 
 export interface MilestoneItem {
@@ -125,15 +127,16 @@ export const NAV_SECTIONS: NavSectionItem[] = [
 
 export const PROFILE_SUMMARY: ProfileSummary = {
   fullName: "Allen James Laxamana",
-  headline: "Junior .NET / Full-Stack Developer",
-  coreStackSubheadline: "C#, ASP.NET Core, Blazor, PostgreSQL, REST APIs",
+  headline: "Full-Stack & AI Engineer",
+  coreStackSubheadline: "C# / .NET 10 • Next.js / TypeScript • Python / FastAPI / Gemini RAG • Kotlin",
   heroBadge: "Full-Stack & AI",
   summaryBio:
-    "Computer Science graduate (BPSU, 2026) who independently built SuhayCore, a C# (.NET 10) / Blazor / PostgreSQL web application now in staff user acceptance testing, during a project-based internship. Also built a Python/FastAPI backend and web dashboard in a systems internship. Seeking an entry-level .NET or full-stack developer role.",
+    "Computer Science graduate (BPSU, 2026) building production-grade systems across .NET 10 / Blazor, Next.js 15 / React 19 / TypeScript, Python / FastAPI / Google Gemini RAG pipelines, and Kotlin / Android. Shipped SBL News, SuhayCore, DACON's enterprise DAN RAG assistant, and FitQuest.",
   aboutNarrative: [
-    "Starting from my Bachelor of Science in Computer Science foundation at Bataan Peninsula State University (BPSU) in Balanga, Bataan (2022–2026), I focused on turning classroom systems design and relational database theory into working software. In 2025, I built FitQuest in Kotlin with Room Database and the FoodData Central REST API to expand local nutrition tracking to millions of verified food records while improving offline access.",
+    "Starting from my Bachelor of Science in Computer Science foundation at Bataan Peninsula State University (BPSU) in Balanga, Bataan (2022–2026), I focused on turning systems design and relational database theory into working software across multiple stacks. In 2025, I built FitQuest in Kotlin with Room Database and the FoodData Central REST API to expand local nutrition tracking to millions of verified food records while improving offline access.",
     "In February 2026, I joined DACON Corporation in Makati City as a Systems Developer Intern, where I built and deployed a secure Python/FastAPI backend on Render connected to Supabase PostgreSQL with automated pg_cron 30-day data archival, created a custom authenticated HTML/CSS/JS/Jinja2 real-time chat monitoring dashboard from scratch, and engineered DAN—an end-to-end RAG AI chatbot using Google Gemini, LangChain, and Botpress.",
-    "Since March 2026, I have served as a Full-Stack Web Developer Intern (Project-Based) for Orani Suhay Foundation, Inc., independently designing and developing SuhayCore with C# (.NET 10), Blazor (MudBlazor), and PostgreSQL. Core development is complete with RBAC, document verification, an interactive calendar, notifications, and Render staging deployment currently in staff User Acceptance Testing (UAT).",
+    "Since March 2026, I have served as a Full-Stack Web Developer Intern (Project-Based) for Orani Suhay Foundation, Inc., independently designing and developing SuhayCore with C# (.NET 10), Blazor (MudBlazor), and PostgreSQL—complete with RBAC, document verification, an interactive calendar, notifications, and Render staging deployment in staff User Acceptance Testing (UAT).",
+    "In 2026, I also shipped SBL News, an AI-powered sports-science research hub combining a Next.js 15, React 19, TypeScript, and Tailwind CSS v4 frontend with an automated daily Python ingestion pipeline (GitHub Actions, httpx, feedparser, Pydantic, Google Gemini API), Supabase pgvector hybrid search, and multi-provider LLM failover.",
   ],
   profilePhotoPath: "/images/others/my-photo.png",
   email: "allenjames.laxamana@gmail.com",
@@ -144,6 +147,63 @@ export const PROFILE_SUMMARY: ProfileSummary = {
 };
 
 export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
+  {
+    id: "sbl-news",
+    title: "SBL News — AI-Powered Sports-Science Research Hub",
+    role: "Full-Stack & AI Engineer (Project)",
+    organization: "SBL News · Next.js 15, Python & Gemini RAG",
+    dateRange: "2026",
+    location: "Vercel / Supabase",
+    statusBadge: "Shipped",
+    previewImage: "/images/projects/sblnews.png",
+    isAnimatedGif: false,
+    liveUrl: "https://sbl-news.vercel.app/",
+    githubUrl: "https://github.com/xZept/SBLNews",
+    impactBullets: [
+      "Built an automated daily Python ingestion pipeline (GitHub Actions, httpx, feedparser, Pydantic, Google Gemini API) extracting structured study metadata and deterministic evidence scores.",
+      "Engineered hybrid keyword and pgvector semantic search with multi-provider LLM failover, response caching, and quota enforcement in Supabase PostgreSQL.",
+      "Shipped a full-stack Next.js 15, React 19, TypeScript, and Tailwind CSS v4 research hub with Radix UI, Zod validation, and Vitest / pytest test suites.",
+    ],
+    techTags: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Radix UI",
+      "Zod",
+      "Python",
+      "Google Gemini API",
+      "Pydantic",
+      "Supabase",
+      "PostgreSQL / pgvector",
+      "Vitest / pytest",
+      "GitHub Actions",
+    ],
+    caseStudy: {
+      problemSummary:
+        "Sports-science practitioners and athletes struggle to track peer-reviewed studies across fragmented journals and evaluate methodological quality quickly without manual synthesis.",
+      architectureHighlights: [
+        "Automated daily Python ingestion pipeline orchestrated via GitHub Actions using httpx, feedparser, Pydantic, and Google Gemini API to extract structured study metadata and deterministic evidence scores.",
+        "Full-stack Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS v4 interface with Radix UI primitives and Zod runtime validation.",
+        "Multi-provider LLM failover client with response caching and quota enforcement to keep AI-assisted synthesis resilient.",
+      ],
+      securityAndData: [
+        "Supabase PostgreSQL + pgvector powering hybrid keyword and semantic vector search over indexed research abstracts.",
+        "Automated regression coverage across TypeScript (Vitest) and Python ingestion/validation logic (pytest).",
+      ],
+      deliveryStatus:
+        "Shipped and live on Vercel (sbl-news.vercel.app) with open-source repository on GitHub.",
+    },
+    askAiPrompt:
+      "How does SBL News implement its daily Python ingestion pipeline, hybrid pgvector search, and Next.js 15 frontend?",
+    bento: {
+      colSpan: "lg:col-span-7",
+      rowSpan: "lg:row-span-1",
+      isFeatured: true,
+      cardLayout: "vertical-stack",
+      imageSizes: "(max-width: 1024px) 100vw, 640px",
+    },
+  },
   {
     id: "suhaycore",
     title: "SuhayCore",
@@ -180,11 +240,11 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     askAiPrompt:
       "Tell me about Allen's architecture, security controls, and delivery status for SuhayCore at Orani Suhay Foundation.",
     bento: {
-      colSpan: "lg:col-span-12",
+      colSpan: "lg:col-span-5",
       rowSpan: "lg:row-span-1",
       isFeatured: true,
-      cardLayout: "horizontal-split",
-      imageSizes: "(max-width: 1024px) 100vw, 560px",
+      cardLayout: "vertical-stack",
+      imageSizes: "(max-width: 1024px) 100vw, 460px",
     },
   },
   {
@@ -234,11 +294,11 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     askAiPrompt:
       "How did Allen engineer the DAN RAG AI chatbot, FastAPI backend, and monitoring dashboard at DACON Corporation?",
     bento: {
-      colSpan: "lg:col-span-7",
+      colSpan: "lg:col-span-5",
       rowSpan: "lg:row-span-1",
       isFeatured: true,
       cardLayout: "vertical-stack",
-      imageSizes: "(max-width: 1024px) 100vw, 640px",
+      imageSizes: "(max-width: 1024px) 100vw, 460px",
     },
   },
   {
@@ -272,11 +332,11 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     askAiPrompt:
       "What did Allen build in FitQuest using Kotlin, Room Database, and the FoodData Central REST API?",
     bento: {
-      colSpan: "lg:col-span-5",
+      colSpan: "lg:col-span-7",
       rowSpan: "lg:row-span-1",
       isFeatured: false,
       cardLayout: "vertical-stack",
-      imageSizes: "(max-width: 1024px) 100vw, 460px",
+      imageSizes: "(max-width: 1024px) 100vw, 640px",
     },
   },
 ];
@@ -310,6 +370,13 @@ export const MILESTONE_ITEMS: MilestoneItem[] = [
     description:
       "Completing Bachelor of Science in Computer Science (2022–2026) at Bataan Peninsula State University (BPSU) in Balanga, Bataan.",
   },
+  {
+    id: "milestone-sbl-news-2026",
+    dateLabel: "2026",
+    title: "SBL News Research Hub",
+    description:
+      "Architected an AI-powered sports-science research hub with Next.js 15, React 19, TypeScript, Tailwind CSS v4, Supabase pgvector hybrid search, and an automated daily Python + Google Gemini ingestion pipeline.",
+  },
 ];
 
 export const SKILL_NODES: SkillNode[] = [
@@ -323,13 +390,22 @@ export const SKILL_NODES: SkillNode[] = [
     relatedExperienceIds: ["suhaycore"],
   },
   {
+    id: "typescript",
+    label: "TypeScript",
+    pillMatchLabels: ["TypeScript", "Zod"],
+    category: "Languages & Core",
+    resumeUsageSummary:
+      "End-to-end static typing and Zod runtime schema validation across SBL News (Next.js 15 / React 19) and portfolio interfaces.",
+    relatedExperienceIds: ["sbl-news"],
+  },
+  {
     id: "sql",
     label: "SQL",
     pillMatchLabels: ["SQL"],
     category: "Languages & Core",
     resumeUsageSummary:
-      "Used across PostgreSQL, Supabase, and SQLite/Room for relational schema design, RBAC queries, and pg_cron archival.",
-    relatedExperienceIds: ["suhaycore", "dan", "fitquest"],
+      "Used across PostgreSQL, pgvector, Supabase, and SQLite/Room for relational schema design, hybrid search, RBAC queries, and pg_cron archival.",
+    relatedExperienceIds: ["sbl-news", "suhaycore", "dan", "fitquest"],
   },
   {
     id: "javascript",
@@ -337,8 +413,8 @@ export const SKILL_NODES: SkillNode[] = [
     pillMatchLabels: ["JavaScript"],
     category: "Languages & Core",
     resumeUsageSummary:
-      "Used to build DACON's custom real-time chat monitoring dashboard; certified IT Specialist in JavaScript (2026).",
-    relatedExperienceIds: ["dan"],
+      "Used to build DACON's custom real-time chat monitoring dashboard and modern React/Next.js web interfaces; certified IT Specialist in JavaScript (2026).",
+    relatedExperienceIds: ["sbl-news", "dan"],
   },
   {
     id: "html-css",
@@ -346,17 +422,17 @@ export const SKILL_NODES: SkillNode[] = [
     pillMatchLabels: ["HTML/CSS"],
     category: "Languages & Core",
     resumeUsageSummary:
-      "Used for DACON's authenticated Jinja2 web dashboard UI; certified IT Specialist in HTML & CSS (2024).",
-    relatedExperienceIds: ["dan"],
+      "Used for DACON's authenticated Jinja2 web dashboard UI and semantic web layouts; certified IT Specialist in HTML & CSS (2024).",
+    relatedExperienceIds: ["sbl-news", "dan"],
   },
   {
     id: "python",
     label: "Python",
-    pillMatchLabels: ["Python"],
+    pillMatchLabels: ["Python", "Pydantic"],
     category: "Languages & Core",
     resumeUsageSummary:
-      "Powered DACON Corporation's FastAPI backend service and Google Gemini + LangChain RAG AI chatbot pipeline.",
-    relatedExperienceIds: ["dan"],
+      "Powered SBL News's daily automated ingestion pipeline (httpx, feedparser, Pydantic, Gemini) and DACON Corporation's FastAPI + LangChain RAG backend.",
+    relatedExperienceIds: ["sbl-news", "dan"],
   },
   {
     id: "java",
@@ -375,6 +451,33 @@ export const SKILL_NODES: SkillNode[] = [
     resumeUsageSummary:
       "Used to implement structured FoodData Central REST API parsing and Room persistence in the FitQuest Android app (2025).",
     relatedExperienceIds: ["fitquest"],
+  },
+  {
+    id: "nextjs-react",
+    label: "Next.js / React",
+    pillMatchLabels: ["Next.js 15", "React 19"],
+    category: "Frameworks & Web",
+    resumeUsageSummary:
+      "Built the full-stack SBL News sports-science research hub using Next.js 15 App Router and React 19.",
+    relatedExperienceIds: ["sbl-news"],
+  },
+  {
+    id: "tailwind-css",
+    label: "Tailwind CSS",
+    pillMatchLabels: ["Tailwind CSS v4", "Radix UI"],
+    category: "Frameworks & Web",
+    resumeUsageSummary:
+      "Styled accessible, responsive interfaces with Tailwind CSS v4 and Radix UI primitives in SBL News.",
+    relatedExperienceIds: ["sbl-news"],
+  },
+  {
+    id: "gemini-rag",
+    label: "Gemini AI & RAG",
+    pillMatchLabels: ["Google Gemini API"],
+    category: "Frameworks & Web",
+    resumeUsageSummary:
+      "Engineered structured LLM extraction, multi-provider failover, and pgvector / LangChain RAG pipelines in SBL News and DACON's DAN.",
+    relatedExperienceIds: ["sbl-news", "dan"],
   },
   {
     id: "aspnet-core",
@@ -418,8 +521,8 @@ export const SKILL_NODES: SkillNode[] = [
     pillMatchLabels: ["REST APIs"],
     category: "Frameworks & Web",
     resumeUsageSummary:
-      "Designed and integrated REST endpoints in FastAPI (DACON) and consumed the FoodData Central REST API in FitQuest.",
-    relatedExperienceIds: ["dan", "fitquest"],
+      "Designed and integrated REST endpoints across SBL News (Next.js/Python), FastAPI (DACON), and FoodData Central (FitQuest).",
+    relatedExperienceIds: ["sbl-news", "dan", "fitquest"],
   },
   {
     id: "android-room",
@@ -433,11 +536,11 @@ export const SKILL_NODES: SkillNode[] = [
   {
     id: "postgresql",
     label: "PostgreSQL",
-    pillMatchLabels: ["PostgreSQL"],
+    pillMatchLabels: ["PostgreSQL", "PostgreSQL / pgvector", "pgvector"],
     category: "Data & Infrastructure",
     resumeUsageSummary:
-      "Primary relational database for both SuhayCore (Orani Suhay Foundation) and DAN (via Supabase at DACON Corporation).",
-    relatedExperienceIds: ["suhaycore", "dan"],
+      "Primary relational and vector database for SBL News (pgvector hybrid search), SuhayCore (Orani Suhay Foundation), and DAN (DACON).",
+    relatedExperienceIds: ["sbl-news", "suhaycore", "dan"],
   },
   {
     id: "supabase",
@@ -445,8 +548,8 @@ export const SKILL_NODES: SkillNode[] = [
     pillMatchLabels: ["Supabase"],
     category: "Data & Infrastructure",
     resumeUsageSummary:
-      "Hosted PostgreSQL backend for DACON Corporation's FastAPI service and automated pg_cron archival pipeline.",
-    relatedExperienceIds: ["dan"],
+      "Hosted PostgreSQL + pgvector backend powering SBL News semantic search and DACON Corporation's FastAPI + pg_cron archival pipeline.",
+    relatedExperienceIds: ["sbl-news", "dan"],
   },
   {
     id: "sqlite",
@@ -478,11 +581,11 @@ export const SKILL_NODES: SkillNode[] = [
   {
     id: "git",
     label: "Git",
-    pillMatchLabels: ["Git"],
+    pillMatchLabels: ["Git", "GitHub Actions"],
     category: "Data & Infrastructure",
     resumeUsageSummary:
-      "Version control workflow used across FitQuest, DACON Corporation systems development, and SuhayCore.",
-    relatedExperienceIds: ["suhaycore", "dan", "fitquest"],
+      "Version control and GitHub Actions CI/CD + scheduled daily ingestion workflows across SBL News, SuhayCore, DACON, and FitQuest.",
+    relatedExperienceIds: ["sbl-news", "suhaycore", "dan", "fitquest"],
   },
   {
     id: "linux",
@@ -505,22 +608,36 @@ export const SKILL_NODES: SkillNode[] = [
   {
     id: "sdlc",
     label: "SDLC",
-    pillMatchLabels: ["SDLC", "Modified Waterfall", "UAT", "Requirement Analysis", "Relational DB Design"],
+    pillMatchLabels: [
+      "SDLC",
+      "Modified Waterfall",
+      "UAT",
+      "Requirement Analysis",
+      "Relational DB Design",
+      "Vitest / pytest",
+    ],
     category: "Engineering Practices",
     resumeUsageSummary:
-      "Applied end-to-end Software Development Life Cycle, Modified Waterfall, Requirement Analysis, Relational DB Design, and UAT handover in SuhayCore.",
-    relatedExperienceIds: ["suhaycore", "dan"],
+      "Applied end-to-end SDLC, automated Vitest / pytest regression testing, Modified Waterfall, Requirement Analysis, Relational DB Design, and UAT handover across SBL News and SuhayCore.",
+    relatedExperienceIds: ["sbl-news", "suhaycore", "dan"],
   },
 ];
 
 export const SKILL_CATEGORIES: SkillCategoryGroup[] = [
   {
     category: "Languages & Core",
-    items: ["C#", "SQL", "JavaScript", "HTML/CSS", "Python", "Java", "Kotlin"],
+    items: ["C#", "TypeScript", "SQL", "JavaScript", "HTML/CSS", "Python", "Java", "Kotlin"],
   },
   {
     category: "Frameworks & Web",
     items: [
+      "Next.js 15",
+      "React 19",
+      "Tailwind CSS v4",
+      "Radix UI",
+      "Zod",
+      "Pydantic",
+      "Google Gemini API",
       "ASP.NET Core",
       "Blazor (MudBlazor)",
       "FastAPI",
@@ -531,12 +648,13 @@ export const SKILL_CATEGORIES: SkillCategoryGroup[] = [
   },
   {
     category: "Data & Infrastructure",
-    items: ["PostgreSQL", "Supabase", "SQLite", "pg_cron", "Render", "Git", "Linux"],
+    items: ["PostgreSQL", "pgvector", "Supabase", "SQLite", "pg_cron", "Render", "Git", "GitHub Actions", "Linux"],
   },
   {
     category: "Engineering Practices",
     items: [
       "SDLC",
+      "Vitest / pytest",
       "Modified Waterfall",
       "Role-Based Access Control (RBAC)",
       "UAT",

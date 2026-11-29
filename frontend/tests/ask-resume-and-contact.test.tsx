@@ -76,7 +76,15 @@ describe("User Story 4: Contact Section & Ask My Resume Hybrid RAG", () => {
     expect(result.citations[0].section).toBe("Work Experience - Orani Suhay Foundation");
   });
 
-  it("builds deterministic local answers for DAN and FitQuest", () => {
+  it("builds deterministic local answers for SBL News, DAN, and FitQuest", () => {
+    const sblAnswer = buildLocalFallbackAnswer(
+      "How does SBL News implement daily Python ingestion and pgvector search?",
+      "sbl-news",
+    );
+    expect(sblAnswer.answer).toContain("SBL News");
+    expect(sblAnswer.answer).toContain("[Project: SBL News]");
+    expect(sblAnswer.citations[0].target_card_id).toBe("card-project-sbl-news");
+
     const danAnswer = buildLocalFallbackAnswer("Tell me about DAN at DACON", "dan");
     expect(danAnswer.answer).toContain("DACON Corporation");
     expect(danAnswer.answer).toContain("FastAPI");

@@ -31,7 +31,7 @@ ALLEN_CONTACT_EMAIL = "allenjames.laxamana@gmail.com"
 
 DEFAULT_FOLLOWUPS: list[str] = [
     "How did Allen architect SuhayCore in .NET 10 & Blazor?",
-    "Tell me about his RAG AI chatbot and FastAPI work at DACON.",
+    "How did Allen build SBL News with Next.js 15 & Gemini RAG?",
     "What certifications and database experience does he hold?",
 ]
 
@@ -40,7 +40,7 @@ GROUNDING_SYSTEM_PROMPT = (
     "concisely using ONLY the provided factual excerpts from docs/resume.md. "
     "Attach one or more canonical inline source citation badges directly to factual claims using ONLY "
     "these exact badge strings: [Work: Orani Suhay Foundation], [Work: DACON Corp], "
-    "[Project: FitQuest], [Education: BPSU], [Certifications]. "
+    "[Project: SBL News], [Project: FitQuest], [Education: BPSU], [Certifications]. "
     "Never fabricate employers, dates, metrics, certifications, or skills. "
     "If a requested skill, role, or detail is not listed in the provided resume excerpts, "
     "explicitly state that it is not listed in Allen's resume and suggest emailing "
@@ -83,17 +83,18 @@ RESUME_CHUNKS: tuple[ResumeKnowledgeChunk, ...] = (
             "location",
         ),
         snippet=(
-            "Junior .NET / Full-Stack Developer | C#, ASP.NET Core, Blazor, PostgreSQL, REST APIs. "
-            "Computer Science graduate (BPSU, 2026) who independently built SuhayCore, a C# (.NET 10) / "
-            "Blazor / PostgreSQL web application now in staff user acceptance testing, during a project-based internship. "
-            "Also built a Python/FastAPI backend and web dashboard in a systems internship. Seeking an entry-level .NET or full-stack developer role."
+            "Full-Stack & AI Engineer | C# / .NET 10, Next.js / TypeScript, Python / FastAPI / Gemini RAG, Kotlin. "
+            "Computer Science graduate (BPSU, 2026) building production-grade systems across .NET 10 / Blazor, "
+            "Next.js 15 / React 19 / TypeScript, Python / FastAPI / Google Gemini RAG pipelines, and Kotlin / Android. "
+            "Shipped SBL News, independently built SuhayCore (in staff UAT), and engineered DAN at DACON Corporation."
         ),
         summary_answer=(
-            "Allen James Laxamana is a Junior .NET / Full-Stack Developer and BS Computer Science graduate "
-            "(Bataan Peninsula State University, 2026) based in Balanga, Bataan. He independently built SuhayCore "
-            "in C# (.NET 10), Blazor (MudBlazor), and PostgreSQL (currently in staff UAT) [Work: Orani Suhay Foundation] "
-            "and previously built a Python/FastAPI backend, monitoring dashboard, and enterprise RAG AI chatbot (DAN) "
-            "during his internship at DACON Corporation [Work: DACON Corp]."
+            "Allen James Laxamana is a Full-Stack & AI Engineer and BS Computer Science graduate "
+            "(Bataan Peninsula State University, 2026) based in Balanga, Bataan. He shipped SBL News "
+            "(Next.js 15, React 19, TypeScript, Supabase pgvector, Python + Google Gemini ingestion) [Project: SBL News], "
+            "independently built SuhayCore in C# (.NET 10), Blazor (MudBlazor), and PostgreSQL (currently in staff UAT) "
+            "[Work: Orani Suhay Foundation], and built a Python/FastAPI backend, monitoring dashboard, and enterprise RAG AI "
+            "chatbot (DAN) during his internship at DACON Corporation [Work: DACON Corp]."
         ),
     ),
     ResumeKnowledgeChunk(
@@ -176,6 +177,54 @@ RESUME_CHUNKS: tuple[ResumeKnowledgeChunk, ...] = (
             "chatbot using Google Gemini, LangChain, and Botpress to query internal corporate policies, and delivered tech stack "
             "modernization recommendations for DACON's Plantation Management System and Client Enrollment workflows. "
             "[Work: DACON Corp]"
+        ),
+    ),
+    ResumeKnowledgeChunk(
+        section="Projects - SBL News",
+        project_id="sbl-news",
+        badge_label="[Project: SBL News]",
+        target_section_id="experience",
+        target_card_id="card-project-sbl-news",
+        keywords=(
+            "sbl",
+            "sblnews",
+            "sbl-news",
+            "sports-science",
+            "sports",
+            "research",
+            "nextjs",
+            "next.js",
+            "react",
+            "typescript",
+            "tailwind",
+            "radix",
+            "zod",
+            "pydantic",
+            "vitest",
+            "pytest",
+            "feedparser",
+            "httpx",
+            "ingestion",
+            "failover",
+            "pgvector",
+            "supabase",
+            "gemini",
+            "github actions",
+            "vercel",
+            "2026",
+        ),
+        snippet=(
+            "Automated daily Python ingestion pipeline (GitHub Actions, httpx, feedparser, Pydantic, Google Gemini API) "
+            "extracting structured study metadata and deterministic evidence scores; hybrid keyword and pgvector semantic "
+            "search with multi-provider LLM failover; full-stack Next.js 15 / React 19 / TypeScript / Tailwind CSS v4 / "
+            "Supabase research hub with Radix UI, Zod, and Vitest / pytest coverage."
+        ),
+        summary_answer=(
+            "In SBL News (2026), Allen built an AI-powered sports-science research hub using Next.js 15, React 19, TypeScript, "
+            "Tailwind CSS v4, Radix UI, Zod, and Supabase PostgreSQL/pgvector, backed by an automated daily Python ingestion pipeline "
+            "(GitHub Actions, httpx, feedparser, Pydantic, Google Gemini API) extracting structured study metadata and deterministic "
+            "evidence scores, plus multi-provider LLM failover with response caching and quota enforcement, tested with Vitest and pytest. "
+            "[Project: SBL News]"
         ),
     ),
     ResumeKnowledgeChunk(
@@ -299,16 +348,18 @@ RESUME_CHUNKS: tuple[ResumeKnowledgeChunk, ...] = (
             "sql",
         ),
         snippet=(
-            "Languages & Core: C#, SQL, JavaScript, HTML/CSS, Python, Java, Kotlin. "
-            "Frameworks & Web: ASP.NET Core, Blazor (MudBlazor), FastAPI, Jinja2, REST APIs, Android (Kotlin, Room). "
-            "Data & Infrastructure: PostgreSQL, Supabase, SQLite, pg_cron, Render, Git, Linux. "
-            "Engineering Practices: SDLC, Modified Waterfall, Role-Based Access Control (RBAC), UAT, Requirement Analysis, Relational DB Design."
+            "Languages & Core: C#, TypeScript, SQL, JavaScript, HTML/CSS, Python, Java, Kotlin. "
+            "Frameworks & Web: Next.js 15, React 19, Tailwind CSS v4, Radix UI, Zod, Pydantic, Google Gemini API, "
+            "ASP.NET Core, Blazor (MudBlazor), FastAPI, Jinja2, REST APIs, Android (Kotlin, Room). "
+            "Data & Infrastructure: PostgreSQL, pgvector, Supabase, SQLite, pg_cron, Render, Git, GitHub Actions, Linux. "
+            "Engineering Practices: SDLC, Vitest / pytest, Modified Waterfall, Role-Based Access Control (RBAC), UAT, Requirement Analysis, Relational DB Design."
         ),
         summary_answer=(
-            "Allen's resume technical skills cover Languages & Core (C#, SQL, JavaScript, HTML/CSS, Python, Java, Kotlin), "
-            "Frameworks & Web (ASP.NET Core, Blazor/MudBlazor, FastAPI, Jinja2, REST APIs, Android Kotlin/Room), Data & Infrastructure "
-            "(PostgreSQL, Supabase, SQLite, pg_cron, Render, Git, Linux), and Engineering Practices (SDLC, Modified Waterfall, RBAC, UAT, "
-            "Requirement Analysis, Relational DB Design). [Work: Orani Suhay Foundation]"
+            "Allen's resume technical skills cover Languages & Core (C#, TypeScript, SQL, JavaScript, HTML/CSS, Python, Java, Kotlin), "
+            "Frameworks & Web (Next.js 15, React 19, Tailwind CSS v4, Radix UI, Zod, Pydantic, Google Gemini API, ASP.NET Core, "
+            "Blazor/MudBlazor, FastAPI, Jinja2, REST APIs, Android Kotlin/Room), Data & Infrastructure "
+            "(PostgreSQL, pgvector, Supabase, SQLite, pg_cron, Render, Git, GitHub Actions, Linux), and Engineering Practices "
+            "(SDLC, Vitest/pytest, Modified Waterfall, RBAC, UAT, Requirement Analysis, Relational DB Design). [Work: Orani Suhay Foundation]"
         ),
     ),
 )
@@ -413,6 +464,24 @@ _RESUME_DOMAIN_TERMS: frozenset[str] = frozenset(
         "botpress",
         "pgvector",
         "vector",
+        "sbl",
+        "sblnews",
+        "sbl-news",
+        "nextjs",
+        "next.js",
+        "react",
+        "typescript",
+        "tailwind",
+        "radix",
+        "zod",
+        "pydantic",
+        "vitest",
+        "pytest",
+        "feedparser",
+        "httpx",
+        "ingestion",
+        "failover",
+        "sports-science",
         "suhay",
         "suhaycore",
         "orani",
@@ -521,7 +590,8 @@ def _build_guardrail_refusal_response() -> AskResumeResponse:
     return AskResumeResponse(
         answer=(
             "I can only answer questions strictly grounded in Allen James Laxamana's professional "
-            "resume and portfolio—such as his .NET 10 & Blazor work on SuhayCore at Orani Suhay Foundation, "
+            "resume and portfolio—such as SBL News (Next.js 15, TypeScript, Python & Gemini RAG), "
+            "his .NET 10 & Blazor work on SuhayCore at Orani Suhay Foundation, "
             "his Python/FastAPI and DAN RAG AI chatbot internship at DACON Corporation, his Kotlin/Room "
             "FitQuest project, his BS Computer Science education at BPSU, or his certifications. "
             f"For anything outside his resume or private inquiries, please email him directly at {ALLEN_CONTACT_EMAIL}."

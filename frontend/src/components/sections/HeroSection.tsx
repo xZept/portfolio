@@ -201,7 +201,7 @@ export function HeroSection({
               </div>
               <div className="mt-3 flex items-center justify-between border-t-2 border-[#0F172A] pt-2.5 text-xs font-bold uppercase tracking-wide text-[#0F172A]">
                 <span>{PROFILE_SUMMARY.fullName}</span>
-                <span className="font-mono text-[#0284C7]">.NET 10 / AI</span>
+                <span className="font-mono text-[#0284C7]">Full-Stack / AI</span>
               </div>
             </div>
 

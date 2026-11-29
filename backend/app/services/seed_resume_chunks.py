@@ -66,10 +66,27 @@ _SECTION_SPECS: dict[str, _SectionSpec] = {
         target_card_id="card-work-suhay",
         project_id=None,
         metadata={
-            "role": "Junior .NET / Full-Stack Developer",
+            "role": "Full-Stack & AI Engineer",
             "location": "Balanga, Bataan",
             "email": "allenjames.laxamana@gmail.com",
-            "tech_tags": ["C#", "ASP.NET Core", "Blazor", "PostgreSQL", "Python", "FastAPI", "REST APIs"],
+            "tech_tags": ["C#", ".NET 10", "Blazor", "Next.js 15", "React 19", "TypeScript", "Python", "FastAPI", "Google Gemini API", "PostgreSQL", "pgvector", "Kotlin"],
+        },
+    ),
+    "sbl_news": _SectionSpec(
+        chunk_key="project-sbl-news",
+        section="Projects - SBL News",
+        badge_label="[Project: SBL News]",
+        target_section_id="experience",
+        target_card_id="card-project-sbl-news",
+        project_id="sbl-news",
+        metadata={
+            "project": "SBL News",
+            "date_range": "2026",
+            "tech_tags": [
+                "Next.js 15", "React 19", "TypeScript", "Tailwind CSS v4", "Radix UI", "Zod",
+                "Python", "Google Gemini API", "Pydantic", "Supabase", "PostgreSQL / pgvector",
+                "Vitest / pytest", "GitHub Actions",
+            ],
         },
     ),
     "suhaycore": _SectionSpec(
@@ -157,9 +174,11 @@ _SECTION_SPECS: dict[str, _SectionSpec] = {
         metadata={
             "categories": ["Languages & Core", "Frameworks & Web", "Data & Infrastructure", "Engineering Practices"],
             "tech_tags": [
-                "C#", "SQL", "JavaScript", "HTML/CSS", "Python", "Java", "Kotlin",
-                "ASP.NET Core", "Blazor", "MudBlazor", "FastAPI", "Jinja2", "REST APIs",
-                "Android", "Room", "PostgreSQL", "Supabase", "SQLite", "pg_cron", "Render", "Git", "Linux",
+                "C#", "SQL", "JavaScript", "TypeScript", "HTML/CSS", "Python", "Java", "Kotlin",
+                "ASP.NET Core", "Blazor", "MudBlazor", "Next.js 15", "React 19", "Tailwind CSS v4",
+                "Radix UI", "Zod", "FastAPI", "Pydantic", "Jinja2", "REST APIs", "Google Gemini API",
+                "Android", "Room", "PostgreSQL", "pgvector", "Supabase", "SQLite", "pg_cron",
+                "Render", "GitHub Actions", "Vitest / pytest", "Git", "Linux",
             ],
         },
     ),
@@ -185,6 +204,8 @@ def _classify_section(heading_or_text: str) -> str:
         return "suhaycore"
     if "dacon" in lower:
         return "dacon"
+    if "sbl news" in lower or "sblnews" in lower:
+        return "sbl_news"
     if "fitquest" in lower:
         return "fitquest"
     if "education" in lower or "bataan peninsula" in lower:
@@ -204,6 +225,8 @@ def _infer_canonical_targets(
     """Map general documentation chunks to canonical CHECK-constrained citation defaults."""
     combined = f"{file_path} {heading} {body}".lower()
     tokens = set(re.findall(r"[a-z0-9#_.+-]+", combined))
+    if "sbl news" in combined or "sblnews" in combined or "sbl-news" in combined:
+        return ("[Project: SBL News]", "experience", "card-project-sbl-news", "sbl-news")
     if "fitquest" in combined:
         return ("[Project: FitQuest]", "experience", "card-project-fitquest", "fitquest")
     if "dacon" in combined or "dan" in tokens:

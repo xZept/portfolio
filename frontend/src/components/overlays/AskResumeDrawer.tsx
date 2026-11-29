@@ -38,13 +38,14 @@ export interface AskResumeDrawerProps {
 }
 
 const PROJECT_LABELS: Record<ExperienceId, string> = {
+  "sbl-news": "SBL News (Next.js 15 / Python Gemini RAG)",
   suhaycore: "SuhayCore (.NET 10 / Blazor)",
   dan: "DAN (Enterprise RAG AI / FastAPI)",
   fitquest: "FitQuest (Android / Kotlin)",
 };
 
 const INLINE_BADGE_PATTERN =
-  /(\[Work: Orani Suhay Foundation\]|\[Work: DACON Corp\]|\[Project: FitQuest\]|\[Education: BPSU\]|\[Certifications\])/g;
+  /(\[Work: Orani Suhay Foundation\]|\[Work: DACON Corp\]|\[Project: SBL News\]|\[Project: FitQuest\]|\[Education: BPSU\]|\[Certifications\])/g;
 
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ALLEN_CONTACT_EMAIL)}`;
 
@@ -450,7 +451,7 @@ export function AskResumeDrawer({
                 <span>Ready to answer recruiter &amp; technical questions</span>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed">
-                Select a starter prompt below or ask any question about SuhayCore (.NET 10), DAN (DACON RAG AI), FitQuest, BPSU, or Allen&apos;s certifications.
+                Select a starter prompt below or ask any question about SBL News (Next.js 15 / Python Gemini RAG), SuhayCore (.NET 10), DAN (DACON RAG AI), FitQuest, BPSU, or Allen&apos;s certifications.
               </p>
             </div>
 

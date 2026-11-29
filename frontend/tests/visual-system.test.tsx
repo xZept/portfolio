@@ -77,6 +77,7 @@ describe("Neo-Brutalist Sky Blue Visual System & Constitution Discipline", () =>
     }
 
     for (const cardId of [
+      "card-project-sbl-news",
       "card-work-suhay",
       "card-work-dacon",
       "card-project-fitquest",

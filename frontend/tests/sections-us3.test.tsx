@@ -5,7 +5,7 @@ import { EducationSection } from "@/components/sections/EducationSection";
 import { CertificationsSection } from "@/components/sections/CertificationsSection";
 
 describe("User Story 3: About, Education & Certifications", () => {
-  it("renders About narrative bio and all 4 chronological Timeline / Milestones", () => {
+  it("renders About narrative bio and all 5 chronological Timeline / Milestones", () => {
     render(<AboutSection />);
 
     expect(screen.getByText(/Timeline \/ Milestones/i)).toBeInTheDocument();
@@ -15,8 +15,9 @@ describe("User Story 3: About, Education & Certifications", () => {
     expect(screen.getByText("DACON Systems Internship")).toBeInTheDocument();
     expect(screen.getByText("Mar 2026")).toBeInTheDocument();
     expect(screen.getByText("SuhayCore .NET 10 Lead")).toBeInTheDocument();
-    expect(screen.getByText("2026")).toBeInTheDocument();
+    expect(screen.getAllByText("2026").length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText("BS Computer Science Grad")).toBeInTheDocument();
+    expect(screen.getByText("SBL News Research Hub")).toBeInTheDocument();
   });
 
   it("renders Education card for BPSU with exact degree, years, location, and emblem image", () => {

@@ -35,24 +35,25 @@ describe("User Story 1: Sticky Header, Hero & Experience Showcase", () => {
     expect(within(header).getAllByRole("button", { name: /Ask My Resume/i }).length).toBeGreaterThan(0);
   });
 
-  it("renders Hero section with headline, framed photo, Full-Stack & AI badge, and CTAs", () => {
+  it("renders Hero section with generalist headline, framed photo, Full-Stack & AI badge, and CTAs", () => {
     render(<HomePage />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Junior .NET / Full-Stack Developer" }),
+      screen.getByRole("heading", { level: 1, name: "Full-Stack & AI Engineer" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/C#, ASP\.NET Core, Blazor, PostgreSQL, REST APIs/i)).toBeInTheDocument();
+    expect(screen.getByText(/C# \/ \.NET 10 • Next\.js \/ TypeScript • Python \/ FastAPI \/ Gemini RAG • Kotlin/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /See my experience/i })).toHaveAttribute(
       "href",
       "#experience",
     );
     expect(screen.getByText("Full-Stack & AI")).toBeInTheDocument();
+    expect(screen.getByText("Full-Stack / AI")).toBeInTheDocument();
 
     const photo = screen.getByAltText("Allen James Laxamana portrait");
     expect(photo.getAttribute("src")).toContain("my-photo.png");
   });
 
-  it("renders SuhayCore, DAN, and FitQuest cards and opens Case Study modal", async () => {
+  it("renders SBL News, SuhayCore, DAN, and FitQuest cards and opens Case Study modal", async () => {
     const user = userEvent.setup();
     render(<HomePage />);
 
@@ -60,13 +61,21 @@ describe("User Story 1: Sticky Header, Hero & Experience Showcase", () => {
       name: /Shipped Systems & Internships/i,
     });
 
+    expect(
+      within(expSection).getByText("SBL News — AI-Powered Sports-Science Research Hub"),
+    ).toBeInTheDocument();
     expect(within(expSection).getByText("SuhayCore")).toBeInTheDocument();
     expect(within(expSection).getByText("In UAT")).toBeInTheDocument();
     expect(within(expSection).getByText("DAN (Enterprise RAG AI)")).toBeInTheDocument();
-    expect(within(expSection).getByText("Shipped")).toBeInTheDocument();
+    expect(within(expSection).getAllByText("Shipped")).toHaveLength(2);
     expect(within(expSection).getByText("FitQuest")).toBeInTheDocument();
     expect(within(expSection).getByText("Android")).toBeInTheDocument();
 
+    expect(
+      within(expSection)
+        .getByAltText("SBL News — AI-Powered Sports-Science Research Hub visual preview")
+        .getAttribute("src"),
+    ).toContain("sblnews.png");
     expect(
       within(expSection).getByAltText("SuhayCore visual preview").getAttribute("src"),
     ).toContain("suhaycore.png");
@@ -80,12 +89,17 @@ describe("User Story 1: Sticky Header, Hero & Experience Showcase", () => {
     const caseStudyButtons = within(expSection).getAllByRole("button", {
       name: /View Case Study/i,
     });
-    expect(caseStudyButtons).toHaveLength(3);
+    expect(caseStudyButtons).toHaveLength(4);
 
     await user.click(caseStudyButtons[0]);
-    expect(screen.getByText("SuhayCore — Case Study")).toBeInTheDocument();
     expect(
-      screen.getByText(/Orani Suhay Foundation, Inc\. needed a unified internal web platform/i),
+      screen.getByText("SBL News — AI-Powered Sports-Science Research Hub — Case Study"),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Sports-science practitioners and athletes struggle to track/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("link", { name: /Live Deployment/i }).length,
+    ).toBeGreaterThanOrEqual(2);
   });
 });

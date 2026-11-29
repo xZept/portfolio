@@ -5,13 +5,14 @@ import { SkillsSection } from "@/components/sections/SkillsSection";
 import { SKILL_CATEGORIES, SKILL_NODES } from "@/data/resume";
 
 describe("User Story 2: Interactive 3D Tech Globe & Categorized Pill Table", () => {
-  it("renders the #0B1120 3D Tech Globe container with all 22 skill nodes", () => {
+  it("renders the #0B1120 3D Tech Globe container with all dynamic skill nodes", () => {
     render(<SkillsSection />);
 
     const globeCard = screen.getByTestId("tech-globe-container");
     expect(globeCard.className).toContain("bg-[#0B1120]");
 
-    expect(SKILL_NODES).toHaveLength(22);
+    expect(SKILL_NODES).toHaveLength(26);
+    expect(screen.getByText(new RegExp(`Explore all ${SKILL_NODES.length} core technical skills`, "i"))).toBeInTheDocument();
     for (const node of SKILL_NODES) {
       expect(within(globeCard).getByTestId(`globe-node-${node.id}`)).toBeInTheDocument();
     }
@@ -56,5 +57,11 @@ describe("User Story 2: Interactive 3D Tech Globe & Categorized Pill Table", () 
     await user.click(fastApiPill);
     expect(within(summary).getByText("FastAPI")).toBeInTheDocument();
     expect(within(summary).getByText(/DACON Corporation/i)).toBeInTheDocument();
+
+    // Clicking an SBL News pill updates the globe summary badge
+    const nextJsPill = within(tableRegion).getByRole("button", { name: "Next.js 15" });
+    await user.click(nextJsPill);
+    expect(within(summary).getByText("Next.js / React")).toBeInTheDocument();
+    expect(within(summary).getByText(/SBL News/i)).toBeInTheDocument();
   });
 });

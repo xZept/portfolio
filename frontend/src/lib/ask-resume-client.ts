@@ -14,6 +14,7 @@ export type AskResumeMode = "gemini-rag" | "local-fallback" | "guardrail-refusal
 export type CitationBadgeLabel =
   | "[Work: Orani Suhay Foundation]"
   | "[Work: DACON Corp]"
+  | "[Project: SBL News]"
   | "[Project: FitQuest]"
   | "[Education: BPSU]"
   | "[Certifications]";
@@ -29,6 +30,7 @@ export type TargetSectionId =
 export type TargetCardId =
   | "card-work-suhay"
   | "card-work-dacon"
+  | "card-project-sbl-news"
   | "card-project-fitquest"
   | "card-education-bpsu"
   | "card-certifications";
@@ -75,7 +77,7 @@ export class AskResumeStreamError extends Error {
 
 export const STARTER_PROMPTS: string[] = [
   "How did Allen architect SuhayCore in .NET 10 & Blazor?",
-  "Tell me about his RAG AI chatbot and FastAPI work at DACON.",
+  "How did Allen build SBL News with Next.js 15 & Gemini RAG?",
   "What certifications and database experience does he hold?",
 ];
 
@@ -99,6 +101,12 @@ export const CANONICAL_BADGE_TARGETS: Record<
     target_section_id: "experience",
     target_card_id: "card-work-dacon",
     section: "Work Experience - DACON Corporation",
+  },
+  "[Project: SBL News]": {
+    badge_label: "[Project: SBL News]",
+    target_section_id: "experience",
+    target_card_id: "card-project-sbl-news",
+    section: "Projects - SBL News",
   },
   "[Project: FitQuest]": {
     badge_label: "[Project: FitQuest]",
@@ -143,6 +151,11 @@ const SECTION_CITATION_DEFAULTS: Record<
     target_section_id: "experience",
     target_card_id: "card-work-dacon",
   },
+  "Projects - SBL News": {
+    badge_label: "[Project: SBL News]",
+    target_section_id: "experience",
+    target_card_id: "card-project-sbl-news",
+  },
   "Projects - FitQuest": {
     badge_label: "[Project: FitQuest]",
     target_section_id: "experience",
@@ -177,6 +190,7 @@ const VALID_SECTION_IDS = new Set<TargetSectionId>([
 const VALID_CARD_IDS = new Set<TargetCardId>([
   "card-work-suhay",
   "card-work-dacon",
+  "card-project-sbl-news",
   "card-project-fitquest",
   "card-education-bpsu",
   "card-certifications",
@@ -267,6 +281,43 @@ const LOCAL_KNOWLEDGE_BLOCKS: GroundedKnowledgeBlock[] = [
     answer: `${PROFILE_SUMMARY.fullName} is a ${PROFILE_SUMMARY.headline} (${PROFILE_SUMMARY.coreStackSubheadline}) based in ${PROFILE_SUMMARY.location}. ${PROFILE_SUMMARY.summaryBio} [Work: Orani Suhay Foundation]`,
   },
   {
+    section: "Projects - SBL News",
+    projectId: "sbl-news",
+    badgeLabel: "[Project: SBL News]",
+    targetSectionId: "experience",
+    targetCardId: "card-project-sbl-news",
+    keywords: [
+      "sbl",
+      "sblnews",
+      "sbl-news",
+      "sports-science",
+      "sports",
+      "research",
+      "nextjs",
+      "next.js",
+      "react",
+      "typescript",
+      "tailwind",
+      "radix",
+      "zod",
+      "pydantic",
+      "vitest",
+      "pytest",
+      "feedparser",
+      "httpx",
+      "ingestion",
+      "failover",
+      "pgvector",
+      "supabase",
+      "gemini",
+      "github actions",
+      "vercel",
+      "2026",
+    ],
+    snippet: EXPERIENCE_ENTRIES[0].impactBullets.join(" "),
+    answer: `In ${EXPERIENCE_ENTRIES[0].title} (${EXPERIENCE_ENTRIES[0].dateRange}), Allen shipped a full-stack Next.js 15 / React 19 / TypeScript / Tailwind CSS v4 research hub backed by Supabase pgvector and an automated daily Python ingestion pipeline: ${EXPERIENCE_ENTRIES[0].impactBullets.join(" ")} [Project: SBL News]`,
+  },
+  {
     section: "Work Experience - Orani Suhay Foundation",
     projectId: "suhaycore",
     badgeLabel: "[Work: Orani Suhay Foundation]",
@@ -292,8 +343,8 @@ const LOCAL_KNOWLEDGE_BLOCKS: GroundedKnowledgeBlock[] = [
       "architect",
       "architecture",
     ],
-    snippet: EXPERIENCE_ENTRIES[0].impactBullets.slice(0, 3).join(" "),
-    answer: `At ${EXPERIENCE_ENTRIES[0].organization} (${EXPERIENCE_ENTRIES[0].dateRange}, ${EXPERIENCE_ENTRIES[0].location}), Allen serves as ${EXPERIENCE_ENTRIES[0].role}. ${EXPERIENCE_ENTRIES[0].impactBullets.join(" ")} [Work: Orani Suhay Foundation]`,
+    snippet: EXPERIENCE_ENTRIES[1].impactBullets.slice(0, 3).join(" "),
+    answer: `At ${EXPERIENCE_ENTRIES[1].organization} (${EXPERIENCE_ENTRIES[1].dateRange}, ${EXPERIENCE_ENTRIES[1].location}), Allen serves as ${EXPERIENCE_ENTRIES[1].role}. ${EXPERIENCE_ENTRIES[1].impactBullets.join(" ")} [Work: Orani Suhay Foundation]`,
   },
   {
     section: "Work Experience - DACON Corporation",
@@ -321,8 +372,8 @@ const LOCAL_KNOWLEDGE_BLOCKS: GroundedKnowledgeBlock[] = [
       "plantation",
       "enrollment",
     ],
-    snippet: EXPERIENCE_ENTRIES[1].impactBullets.slice(0, 3).join(" "),
-    answer: `At ${EXPERIENCE_ENTRIES[1].organization} (${EXPERIENCE_ENTRIES[1].dateRange}, ${EXPERIENCE_ENTRIES[1].location}), Allen worked as ${EXPERIENCE_ENTRIES[1].role}. ${EXPERIENCE_ENTRIES[1].impactBullets.join(" ")} [Work: DACON Corp]`,
+    snippet: EXPERIENCE_ENTRIES[2].impactBullets.slice(0, 3).join(" "),
+    answer: `At ${EXPERIENCE_ENTRIES[2].organization} (${EXPERIENCE_ENTRIES[2].dateRange}, ${EXPERIENCE_ENTRIES[2].location}), Allen worked as ${EXPERIENCE_ENTRIES[2].role}. ${EXPERIENCE_ENTRIES[2].impactBullets.join(" ")} [Work: DACON Corp]`,
   },
   {
     section: "Projects - FitQuest",
@@ -343,8 +394,8 @@ const LOCAL_KNOWLEDGE_BLOCKS: GroundedKnowledgeBlock[] = [
       "rest",
       "2025",
     ],
-    snippet: EXPERIENCE_ENTRIES[2].impactBullets.join(" "),
-    answer: `For FitQuest (${EXPERIENCE_ENTRIES[2].dateRange}), Allen built an Android project using Kotlin, Room Database, Git, and RESTful APIs: ${EXPERIENCE_ENTRIES[2].impactBullets.join(" ")} [Project: FitQuest]`,
+    snippet: EXPERIENCE_ENTRIES[3].impactBullets.join(" "),
+    answer: `For FitQuest (${EXPERIENCE_ENTRIES[3].dateRange}), Allen built an Android project using Kotlin, Room Database, Git, and RESTful APIs: ${EXPERIENCE_ENTRIES[3].impactBullets.join(" ")} [Project: FitQuest]`,
   },
   {
     section: "Education",
@@ -502,6 +553,24 @@ const RESUME_DOMAIN_TERMS = new Set<string>([
   "botpress",
   "pgvector",
   "vector",
+  "sbl",
+  "sblnews",
+  "sbl-news",
+  "nextjs",
+  "next.js",
+  "react",
+  "typescript",
+  "tailwind",
+  "radix",
+  "zod",
+  "pydantic",
+  "vitest",
+  "pytest",
+  "feedparser",
+  "httpx",
+  "ingestion",
+  "failover",
+  "sports-science",
   "suhay",
   "suhaycore",
   "orani",
@@ -601,7 +670,7 @@ export function classifyOffTopicQuery(
 export function buildGuardrailRefusalResponse(): AskResumeResponsePayload {
   return {
     answer:
-      "I can only answer questions strictly grounded in Allen James Laxamana's professional resume and portfolio—such as his .NET 10 & Blazor work on SuhayCore at Orani Suhay Foundation, his Python/FastAPI and DAN RAG AI chatbot internship at DACON Corporation, his Kotlin/Room FitQuest project, his BS Computer Science education at BPSU, or his certifications. " +
+      "I can only answer questions strictly grounded in Allen James Laxamana's professional resume and portfolio—such as SBL News (Next.js 15, TypeScript, Python & Gemini RAG), his .NET 10 & Blazor work on SuhayCore at Orani Suhay Foundation, his Python/FastAPI and DAN RAG AI chatbot internship at DACON Corporation, his Kotlin/Room FitQuest project, his BS Computer Science education at BPSU, or his certifications. " +
       `For anything outside his resume or private inquiries, please email him directly at ${ALLEN_CONTACT_EMAIL}.`,
     citations: [],
     mode: "guardrail-refusal",

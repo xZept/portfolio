@@ -4,11 +4,7 @@ allenjames.laxamana@gmail.com +63 945-322-7669 Balanga, Bataan
 
 [https://www.linkedin.com/in/allen-james-laxamana-0673473a5/ ](https://www.linkedin.com/in/allen-james-laxamana-0673473a5/)
 
-**Junior .NET / Full-Stack Developer \| C#, ASP.NET Core, Blazor, PostgreSQL, REST APIs** _Computer Science graduate (BPSU, 2026) who independently built_ ***SuhayCore***_, a_ ***C# (.NET 10) / Blazor*** 
-
-***/ PostgreSQL*** _web application now in staff user acceptance testing, during a project-based internship. Also built a_ ***Python/FastAPI*** _backend and web dashboard in a systems internship. Seeking_ 
-
-_an entry-level .NET or full-stack developer role._ 
+**Full-Stack & AI Engineer \| C# / .NET 10, Next.js / TypeScript, Python / FastAPI / Gemini RAG, Kotlin** _Computer Science graduate (BPSU, 2026) building production-grade systems across .NET 10 / Blazor, Next.js 15 / React 19 / TypeScript, Python / FastAPI / Google Gemini RAG pipelines, and Kotlin / Android. Shipped_ ***SBL News*** _an AI-powered sports-science research hub, independently built_ ***SuhayCore*** _(C# / .NET 10 / Blazor / PostgreSQL, in staff UAT), and engineered_ ***DAN*** _(Python/FastAPI + Gemini/LangChain RAG) at DACON Corporation._ 
 
 **WORK EXPERIENCE** **Full-Stack Web Developer Intern (Project-Based) \| Orani Suhay Foundation, Inc.** 
 
@@ -29,6 +25,12 @@ February 2026 – March 2026 Makati City, Metro Manila
 - **Engineered an end-to-end RAG AI chatbot** querying internal corporate policies using Google Gemini, LangChain, and Botpress. 
 - **Delivered tech stack architecture recommendations** for modernizing the company's Plantation Management System and Client Enrollment processes. 
 
+### PROJECTS SBL News \| _Next.js 15, React 19, TypeScript, Tailwind CSS v4, Python, Google Gemini API, Supabase (PostgreSQL / pgvector)_ 2026
+
+- **Built an automated daily Python ingestion pipeline** (GitHub Actions, `httpx`, `feedparser`, Pydantic, Google Gemini API) extracting structured study metadata and deterministic evidence scores.
+- **Engineered hybrid keyword and `pgvector` semantic search** with multi-provider LLM failover, response caching, and quota enforcement in Supabase PostgreSQL.
+- **Shipped a full-stack Next.js 15, React 19, TypeScript, and Tailwind CSS v4 research hub** with Radix UI, Zod validation, and Vitest / pytest test suites, deployed at `sbl-news.vercel.app`.
+
 ### PROJECTS FitQuest \| _Kotlin, Room Database, Git, RESTful API_ 2025 
 
 - **Integrated the FoodData Central REST API** into an Android application and implemented structured API parsing in **Kotlin**, expanding the local dataset to millions of verified food records. 
@@ -46,6 +48,6 @@ February 2026 – March 2026 Makati City, Metro Manila
 
 ### SKILLS 
 
-**Languages & Core:** C#, SQL, JavaScript, HTML/CSS, Python, Java, Kotlin **Frameworks & Web:** ASP.NET Core, Blazor (MudBlazor), FastAPI, Jinja2, REST APIs, Android (Kotlin, Room) 
+**Languages & Core:** C#, TypeScript, SQL, JavaScript, HTML/CSS, Python, Java, Kotlin **Frameworks & Web:** Next.js 15, React 19, Tailwind CSS v4, Radix UI, Zod, Pydantic, Google Gemini API, ASP.NET Core, Blazor (MudBlazor), FastAPI, Jinja2, REST APIs, Android (Kotlin, Room) 
 
-**Data & Infrastructure:** PostgreSQL, Supabase, SQLite, pg\_cron, Render, Git, Linux **Engineering Practices:** SDLC, Modified Waterfall, Role-Based Access Control (RBAC), UAT, Requirement Analysis, Relational DB Design 
+**Data & Infrastructure:** PostgreSQL, pgvector, Supabase, SQLite, pg\_cron, Render, Git, GitHub Actions, Linux **Engineering Practices:** SDLC, Vitest / pytest, Modified Waterfall, Role-Based Access Control (RBAC), UAT, Requirement Analysis, Relational DB Design 

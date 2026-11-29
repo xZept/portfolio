@@ -33,7 +33,7 @@ export function SkillsSection() {
             </h2>
           </div>
           <p className="max-w-md text-sm font-medium text-[#0F172A]">
-            Explore all 22 core technical skills in 3D space or select any skill pill below to inspect where it was applied.
+            Explore all {SKILL_NODES.length} core technical skills in 3D space or select any skill pill below to inspect where it was applied.
           </p>
         </div>
 

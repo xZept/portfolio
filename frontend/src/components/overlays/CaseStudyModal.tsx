@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Building2, Calendar, CheckCircle2, MapPin, MessageSquareText, ShieldCheck } from "lucide-react";
+import { Building2, Calendar, CheckCircle2, ExternalLink, Github, MapPin, MessageSquareText, ShieldCheck } from "lucide-react";
 import type { ExperienceEntry } from "@/data/resume";
 import { NeoDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -101,17 +101,41 @@ export function CaseStudyModal({
                 </span>
               ))}
             </div>
-            <Button
-              variant="primary"
-              size="md"
-              onClick={() => {
-                onClose();
-                onAskAiAboutProject(entry);
-              }}
-            >
-              <MessageSquareText className="h-4 w-4" aria-hidden="true" />
-              <span>Ask AI about this</span>
-            </Button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {entry.liveUrl ? (
+                <a
+                  href={entry.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 border-2 border-[#0F172A] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#0F172A] shadow-[4px_4px_0px_#0F172A] transition-all hover:bg-[#0284C7] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A] focus-visible:ring-offset-2 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                >
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  <span>Live Deployment</span>
+                </a>
+              ) : null}
+              {entry.githubUrl ? (
+                <a
+                  href={entry.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 border-2 border-[#0F172A] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#0F172A] shadow-[4px_4px_0px_#0F172A] transition-all hover:bg-[#0284C7] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A] focus-visible:ring-offset-2 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                >
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                  <span>GitHub Repo</span>
+                </a>
+              ) : null}
+              <Button
+                variant="primary"
+                size="md"
+                onClick={() => {
+                  onClose();
+                  onAskAiAboutProject(entry);
+                }}
+              >
+                <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+                <span>Ask AI about this</span>
+              </Button>
+            </div>
           </div>
         </div>
       ) : null}

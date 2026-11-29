@@ -749,5 +749,5 @@ def test_contact_lead_triage_workflow_discord_retry_configuration() -> None:
     discord_node = discord_nodes[0]
     assert discord_node.get("retryOnFail") is True
     assert discord_node.get("maxTries") == 3
-    assert discord_node.get("waitBetweenTries") == 1000
+    assert discord_node.get("waitBetweenTries") == 5000
     assert discord_node.get("continueOnFail") is True

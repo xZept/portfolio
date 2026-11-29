@@ -1,11 +1,12 @@
 from typing import Any, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-ProjectContextId = Literal["suhaycore", "dan", "fitquest"]
+ProjectContextId = Literal["sbl-news", "suhaycore", "dan", "fitquest"]
 ResumeSectionName = Literal[
     "Summary",
     "Work Experience - Orani Suhay Foundation",
     "Work Experience - DACON Corporation",
+    "Projects - SBL News",
     "Projects - FitQuest",
     "Education",
     "Certifications",
@@ -14,6 +15,7 @@ ResumeSectionName = Literal[
 CitationBadgeLabel = Literal[
     "[Work: Orani Suhay Foundation]",
     "[Work: DACON Corp]",
+    "[Project: SBL News]",
     "[Project: FitQuest]",
     "[Education: BPSU]",
     "[Certifications]",
@@ -29,6 +31,7 @@ TargetSectionId = Literal[
 TargetCardId = Literal[
     "card-work-suhay",
     "card-work-dacon",
+    "card-project-sbl-news",
     "card-project-fitquest",
     "card-education-bpsu",
     "card-certifications",
@@ -48,6 +51,11 @@ SECTION_CITATION_DEFAULTS: dict[
         "[Work: DACON Corp]",
         "experience",
         "card-work-dacon",
+    ),
+    "Projects - SBL News": (
+        "[Project: SBL News]",
+        "experience",
+        "card-project-sbl-news",
     ),
     "Projects - FitQuest": (
         "[Project: FitQuest]",

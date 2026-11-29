@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Calendar, FileText, MapPin, MessageSquareText } from "lucide-react";
+import { Calendar, ExternalLink, FileText, Github, MapPin, MessageSquareText } from "lucide-react";
 import { EXPERIENCE_ENTRIES, type ExperienceEntry } from "@/data/resume";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +14,7 @@ export interface ExperienceSectionProps {
 }
 
 const EXPERIENCE_CARD_IDS: Record<ExperienceEntry["id"], string> = {
+  "sbl-news": "card-project-sbl-news",
   suhaycore: "card-work-suhay",
   dan: "card-work-dacon",
   fitquest: "card-project-fitquest",
@@ -23,6 +24,7 @@ export function ExperienceSection({
   onOpenCaseStudy,
   onAskAiAboutProject,
 }: ExperienceSectionProps) {
+  const [failedImages, setFailedImages] = React.useState<Record<string, boolean>>({});
   return (
     <section
       id="experience"
@@ -43,7 +45,7 @@ export function ExperienceSection({
             </h2>
           </div>
           <p className="max-w-md text-sm font-medium text-[#0F172A]">
-            Production-bound .NET 10 platforms, enterprise RAG AI systems, and offline-first Android applications.
+            Production-bound .NET 10 platforms, Next.js &amp; Gemini RAG hubs, enterprise AI pipelines, and offline-first Android apps.
           </p>
         </div>
 
@@ -88,14 +90,29 @@ export function ExperienceSection({
                       isHorizontalSplit ? "lg:my-auto" : ""
                     }`}
                   >
-                    <Image
-                      src={entry.previewImage}
-                      alt={`${entry.title} visual preview`}
-                      fill
-                      unoptimized={entry.isAnimatedGif}
-                      sizes={entry.bento.imageSizes}
-                      className="object-contain p-2 sm:p-3"
-                    />
+                    {failedImages[entry.id] ? (
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-1 p-4 text-center">
+                        <span className="border-2 border-[#0F172A] bg-[#FFFFFF] px-3 py-1 text-xs font-black uppercase tracking-wider text-[#0F172A] shadow-[2px_2px_0px_#0F172A]">
+                          {entry.title}
+                        </span>
+                        <span className="text-xs font-bold text-[#0284C7]">Preview unavailable</span>
+                      </div>
+                    ) : (
+                      <Image
+                        src={entry.previewImage}
+                        alt={`${entry.title} visual preview`}
+                        fill
+                        unoptimized={entry.isAnimatedGif}
+                        sizes={entry.bento.imageSizes}
+                        className="object-contain p-2 sm:p-3"
+                        onError={() =>
+                          setFailedImages((prev) => ({
+                            ...prev,
+                            [entry.id]: true,
+                          }))
+                        }
+                      />
+                    )}
                   </div>
                 </div>
 
@@ -162,6 +179,30 @@ export function ExperienceSection({
                         <MessageSquareText className="h-4 w-4" aria-hidden="true" />
                         <span>Ask AI about this</span>
                       </Button>
+
+                      {entry.liveUrl ? (
+                        <a
+                          href={entry.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 border-2 border-[#0F172A] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#0F172A] shadow-[4px_4px_0px_#0F172A] transition-all hover:bg-[#0284C7] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A] focus-visible:ring-offset-2 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                        >
+                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                          <span>Live Deployment</span>
+                        </a>
+                      ) : null}
+
+                      {entry.githubUrl ? (
+                        <a
+                          href={entry.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 border-2 border-[#0F172A] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#0F172A] shadow-[4px_4px_0px_#0F172A] transition-all hover:bg-[#0284C7] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A] focus-visible:ring-offset-2 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                        >
+                          <Github className="h-4 w-4" aria-hidden="true" />
+                          <span>GitHub Repo</span>
+                        </a>
+                      ) : null}
                     </div>
                   </div>
                 </div>

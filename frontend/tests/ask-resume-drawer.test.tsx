@@ -241,6 +241,28 @@ describe("Ask My Resume AI Assistant Drawer (US1–US4)", () => {
     expect(screen.getByTestId("ask-resume-quota-counter")).toHaveTextContent(
       "14 / 15 messages remaining",
     );
+
+    await user.clear(textarea);
+    await user.type(textarea, "How does SBL News handle daily Python ingestion and pgvector search?{Enter}");
+    await waitFor(() => {
+      expect(screen.getAllByTestId("ask-resume-answer-card")).toHaveLength(2);
+    });
+    const cards = screen.getAllByTestId("ask-resume-answer-card");
+    const sblBadge = within(cards[1]).getByRole("button", { name: "[Project: SBL News]" });
+    expect(sblBadge).toBeInTheDocument();
+
+    const scrollIntoViewMock = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoViewMock;
+    await user.click(sblBadge);
+    const sblCard = document.getElementById("card-project-sbl-news");
+    expect(sblCard).not.toBeNull();
+    expect(scrollIntoViewMock).toHaveBeenCalledWith({
+      behavior: "smooth",
+      block: "center",
+    });
+    await waitFor(() => {
+      expect(sblCard).toHaveAttribute("data-highlighted", "true");
+    });
   });
 
   it("politely refuses off-topic trivia and unrelated coding prompts without fabricating claims", async () => {
@@ -387,7 +409,7 @@ describe("Ask My Resume AI Assistant Drawer (US1–US4)", () => {
     );
   });
 
-  it("wires all 5 canonical inline citation badges to their deterministic portfolio cards", async () => {
+  it("wires all 6 canonical inline citation badges to their deterministic portfolio cards", async () => {
     const user = userEvent.setup();
     const scrollIntoViewMock = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoViewMock;
@@ -397,13 +419,13 @@ describe("Ask My Resume AI Assistant Drawer (US1–US4)", () => {
         `data: ${JSON.stringify({
           type: "token",
           delta:
-            "Summary [Work: Orani Suhay Foundation] [Work: DACON Corp] [Project: FitQuest] [Education: BPSU] [Certifications]",
+            "Summary [Work: Orani Suhay Foundation] [Work: DACON Corp] [Project: SBL News] [Project: FitQuest] [Education: BPSU] [Certifications]",
         })}\n\n`,
         `data: ${JSON.stringify({
           type: "done",
           response: {
             answer:
-              "Summary [Work: Orani Suhay Foundation] [Work: DACON Corp] [Project: FitQuest] [Education: BPSU] [Certifications]",
+              "Summary [Work: Orani Suhay Foundation] [Work: DACON Corp] [Project: SBL News] [Project: FitQuest] [Education: BPSU] [Certifications]",
             citations: [
               {
                 section: "Work Experience - Orani Suhay Foundation",
@@ -418,6 +440,13 @@ describe("Ask My Resume AI Assistant Drawer (US1–US4)", () => {
                 badge_label: "[Work: DACON Corp]",
                 target_section_id: "experience",
                 target_card_id: "card-work-dacon",
+              },
+              {
+                section: "Projects - SBL News",
+                snippet: "SBL News Next.js 15 Gemini RAG",
+                badge_label: "[Project: SBL News]",
+                target_section_id: "experience",
+                target_card_id: "card-project-sbl-news",
               },
               {
                 section: "Projects - FitQuest",
@@ -458,6 +487,7 @@ describe("Ask My Resume AI Assistant Drawer (US1–US4)", () => {
     const pairs: Array<[string, string]> = [
       ["[Work: Orani Suhay Foundation]", "card-work-suhay"],
       ["[Work: DACON Corp]", "card-work-dacon"],
+      ["[Project: SBL News]", "card-project-sbl-news"],
       ["[Project: FitQuest]", "card-project-fitquest"],
       ["[Education: BPSU]", "card-education-bpsu"],
       ["[Certifications]", "card-certifications"],
@@ -473,6 +503,6 @@ describe("Ask My Resume AI Assistant Drawer (US1–US4)", () => {
       });
     }
 
-    expect(scrollIntoViewMock).toHaveBeenCalledTimes(5);
+    expect(scrollIntoViewMock).toHaveBeenCalledTimes(6);
   });
 });

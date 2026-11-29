@@ -391,8 +391,8 @@ export function TechGlobe3D({
         ) : (
           <p className="font-mono text-xs sm:text-sm text-[#38BDF8]">
             {prefersReducedMotion
-              ? "Reduced motion enabled — auto-rotation paused. Drag or click any of the 22 skill nodes to inspect resume usage."
-              : "Drag across the sphere to rotate, hover to highlight, or click any of the 22 skill nodes to inspect resume usage."}
+              ? `Reduced motion enabled — auto-rotation paused. Drag or click any of the ${nodes.length} skill nodes to inspect resume usage.`
+              : `Drag across the sphere to rotate, hover to highlight, or click any of the ${nodes.length} skill nodes to inspect resume usage.`}
           </p>
         )}
       </div>

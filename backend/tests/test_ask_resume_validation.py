@@ -23,6 +23,7 @@ client = TestClient(app)
 CANONICAL_BADGES = {
     "[Work: Orani Suhay Foundation]",
     "[Work: DACON Corp]",
+    "[Project: SBL News]",
     "[Project: FitQuest]",
     "[Education: BPSU]",
     "[Certifications]",
@@ -52,6 +53,26 @@ def test_ask_resume_valid_payload() -> None:
     assert validated.mode in {"gemini-rag", "local-fallback"}
     assert len(validated.model_used) > 0
     assert len(validated.suggested_followups) <= 3
+
+
+def test_ask_resume_sbl_news_context_and_citation() -> None:
+    response = client.post(
+        "/api/v1/ask-resume",
+        json={
+            "question": "How does SBL News implement its daily Python ingestion pipeline and pgvector search?",
+            "context_project_id": "sbl-news",
+        },
+    )
+    assert response.status_code == 200
+    body = response.json()
+    validated = AskResumeResponse.model_validate(body)
+    assert "SBL News" in validated.answer
+    assert validated.is_off_topic is False
+    assert len(validated.citations) >= 1
+    assert validated.citations[0].section == "Projects - SBL News"
+    assert validated.citations[0].badge_label == "[Project: SBL News]"
+    assert validated.citations[0].target_section_id == "experience"
+    assert validated.citations[0].target_card_id == "card-project-sbl-news"
 
 
 def test_ask_resume_valid_without_context() -> None:
